@@ -37,7 +37,7 @@ export function Photo({
         fill
         sizes={sizes}
         priority={priority}
-        className="object-cover"
+        className="object-cover text-transparent"
       />
     </div>
   )
