@@ -109,7 +109,24 @@
     @apply font-sans;
     /* F-13：锚点平滑滚动；sticky header 不遮住标题（零 JS） */
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    /*
+     * AC-06：Header 加了 mailto 入口后会换行，高度不再是常数。
+     * 实测 header 高：≤341px 为 165，342–537 为 117，≥538 为 69。
+     * 下面取"header 高 + 8px"并向上取整到 rem，断点卡在实测换行点外侧留余量。
+     */
+    scroll-padding-top: 11rem;
+  }
+
+  @media (min-width: 360px) {
+    html {
+      scroll-padding-top: 8rem;
+    }
+  }
+
+  @media (min-width: 560px) {
+    html {
+      scroll-padding-top: 5rem;
+    }
   }
 
   body {

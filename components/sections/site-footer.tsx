@@ -10,7 +10,10 @@ export function SiteFooter() {
           © {year} {site.authorName}
         </span>
         <span aria-hidden="true">·</span>
-        <a href={`mailto:${contact.email}`} className="link-accent text-ink-muted">
+        <a
+          href={`mailto:${contact.email}`}
+          className="link-accent inline-flex min-h-11 items-center text-ink-muted"
+        >
           {contact.email}
         </a>
       </div>
