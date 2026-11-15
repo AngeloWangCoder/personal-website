@@ -88,7 +88,8 @@ export const spanClass = (span: number | null): string => {
     case 12:
       return "col-span-1 md:col-span-2 lg:col-span-12"
     case 8:
-      return "col-span-1 md:col-span-2 lg:col-span-8"
+      // 768–1023 两列下 span-8 若映射成整行，会放不下同排的另一张而留下栅格空洞（E-02）。
+      return "col-span-1 md:col-span-1 lg:col-span-8"
     case 6:
       return "col-span-1 md:col-span-1 lg:col-span-6"
     case 4:
