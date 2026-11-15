@@ -1,9 +1,9 @@
 import { Contact } from "@/components/sections/contact"
 import { MyWork } from "@/components/sections/my-work"
 import { Introduction } from "@/components/sections/introduction"
+import { Pricing } from "@/components/sections/pricing"
 import { SiteFooter } from "@/components/sections/site-footer"
 import { SiteHeader } from "@/components/sections/site-header"
-import { site } from "@/content/site"
 
 export default function Page() {
   return (
@@ -18,13 +18,7 @@ export default function Page() {
       <main id="main">
         <Introduction />
         <MyWork />
-        <section id="pricing" aria-labelledby="pricing-heading" className="py-16 md:py-28">
-          <div className="mx-auto max-w-[1200px] px-5 md:px-8">
-            <h2 id="pricing-heading" className="type-h2">
-              {site.pricingHeading}
-            </h2>
-          </div>
-        </section>
+        <Pricing />
         <Contact />
       </main>
       <SiteFooter />

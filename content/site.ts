@@ -169,6 +169,8 @@ export const site = {
   workHeading: "Selected Work",
   pricingHeading: "Rates by the kind of shoot",
   contactHeading: "Tell me about the day",
+  // Pricing 尾注（§8.1，≤30 词）
+  pricingNote: "The list covers most of what I shoot. If your day looks different, write to me and I will quote it.",
 } as const
 
 // Q-02 + A-08：主视觉是摄影师本人环境肖像；若本人不愿出镜，换成最强一张代表作，比例不变（3:4）。
