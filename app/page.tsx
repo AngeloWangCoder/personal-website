@@ -1,19 +1,23 @@
-import { Button } from "@/components/ui/button"
+import { SiteFooter } from "@/components/sections/site-footer"
+import { SiteHeader } from "@/components/sections/site-header"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-card focus:px-4 focus:py-2"
+      >
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main">
+        <section id="introduction" aria-labelledby="introduction-heading" />
+        <section id="work" aria-labelledby="work-heading" />
+        <section id="pricing" aria-labelledby="pricing-heading" />
+        <section id="contact" aria-labelledby="contact-heading" />
+      </main>
+      <SiteFooter />
+    </>
   )
 }
