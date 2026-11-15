@@ -165,6 +165,10 @@ export const site = {
   ogImage: "/og.png",
   authorName: "Angelo Wang",
   locale: "en",
+  // 分区标题（§8.1）：属于文案，因此同样只存在于此文件。
+  workHeading: "Selected Work",
+  pricingHeading: "Rates by the kind of shoot",
+  contactHeading: "Tell me about the day",
 } as const
 
 // Q-02 + A-08：主视觉是摄影师本人环境肖像；若本人不愿出镜，换成最强一张代表作，比例不变（3:4）。
