@@ -97,3 +97,19 @@ export const spanClass = (span: number | null): string => {
       return "col-span-1"
   }
 }
+
+/** 1200px 容器（含 32px 侧边距、20px 间距）下各跨度的实际渲染宽度，供 srcset 取值。 */
+export const sizesForSpan = (span: number | null): string => {
+  switch (span) {
+    case 12:
+      return "(min-width: 1024px) 1136px, (min-width: 768px) 50vw, 100vw"
+    case 8:
+      return "(min-width: 1024px) 752px, (min-width: 768px) 50vw, 100vw"
+    case 6:
+      return "(min-width: 1024px) 558px, (min-width: 768px) 50vw, 100vw"
+    case 4:
+      return "(min-width: 1024px) 364px, (min-width: 768px) 50vw, 100vw"
+    default:
+      return "100vw"
+  }
+}
