@@ -11,6 +11,24 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.authorName,
   authors: [{ name: site.authorName }],
+  // E-07：canonical 指向基址，锚点不产生重复页面。
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: site.url,
+    title: site.title,
+    description: site.description,
+    images: [
+      {
+        url: site.ogImage,
+        width: 1200,
+        height: 630,
+        alt: site.title,
+      },
+    ],
+  },
 }
 
 export const viewport: Viewport = {
