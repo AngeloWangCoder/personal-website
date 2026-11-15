@@ -12,7 +12,7 @@ export function Pricing() {
       className="border-t border-line py-16 md:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 md:px-8">
-        <SectionLabel>Pricing</SectionLabel>
+        <SectionLabel>{site.sectionLabels.pricing}</SectionLabel>
         <h2 id="pricing-heading" className="type-h2">
           {site.pricingHeading}
         </h2>
@@ -25,7 +25,7 @@ export function Pricing() {
               <h3 className="font-serif text-xl text-ink">{tier.name}</h3>
               <p className="type-meta mt-2">{tier.forWhom}</p>
               <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-                <span className="type-meta text-ink">from</span>
+                <span className="type-meta text-ink">{site.pricePrefix}</span>
                 <span className="type-price">
                   {currencySymbols[tier.currency] ?? ""}
                   {new Intl.NumberFormat("en-US").format(tier.fromPrice)}

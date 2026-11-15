@@ -9,7 +9,7 @@ export function Contact() {
       className="border-t border-line py-16 md:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 md:px-8">
-        <SectionLabel>Contact</SectionLabel>
+        <SectionLabel>{site.sectionLabels.contact}</SectionLabel>
         <h2 id="contact-heading" className="type-h2">
           {site.contactHeading}
         </h2>

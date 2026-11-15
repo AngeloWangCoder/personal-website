@@ -7,7 +7,7 @@ export function MyWork() {
   return (
     <section id="work" aria-labelledby="work-heading" className="py-16 md:py-28">
       <div className="mx-auto max-w-[1200px] px-5 md:px-8">
-        <SectionLabel>Work</SectionLabel>
+        <SectionLabel>{site.sectionLabels.work}</SectionLabel>
         <h2 id="work-heading" className="type-h2">
           {site.workHeading}
         </h2>

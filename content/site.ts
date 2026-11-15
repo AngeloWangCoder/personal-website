@@ -6,6 +6,8 @@
  * 真实值到手后只改本文件，不需要动布局。
  */
 
+import { slotById, type SlotId } from "@/lib/slots"
+
 // Q-04：价格用"从 X 起"表达（§7、A-03）。档位名即作品类别集合（R-03/R-05）。
 export const pricingTiers = [
   {
@@ -67,15 +69,21 @@ export type Photo = {
   year: number
 }
 
-/** 开发期占位图（A-09）：picsum 固定 seed，同 seed 同图可复现。R-04 要求上线前全部换掉。 */
-const placeholder = (id: string, w: number, h: number) =>
-  `https://picsum.photos/seed/portfolio-${id.toLowerCase()}/${w}/${h}`
+/**
+ * 开发期占位图（A-09）：picsum 固定 seed，同 seed 同图可复现。R-04 要求上线前全部换掉。
+ * 宽高只从 §9 槽位表取：占位图、槽位表、README 三处必须指向同一画幅（AC-03），
+ * 在这里再声明一遍就是双源，已经漂过一次。
+ */
+const placeholder = (id: SlotId) => {
+  const { width, height } = slotById(id)
+  return `https://picsum.photos/seed/portfolio-${id.toLowerCase()}/${width}/${height}`
+}
 
 // R-05：三档各 3 张，覆盖每一档至少 2 张。
 export const photos: Photo[] = [
   {
     id: "W-01",
-    src: placeholder("W-01", 1800, 1200),
+    src: placeholder("W-01"),
     alt: "Two people walking out of a stone chapel while guests throw rice",
     ratio: "3/2",
     category: "Wedding",
@@ -84,7 +92,7 @@ export const photos: Photo[] = [
   },
   {
     id: "W-02",
-    src: placeholder("W-02", 1200, 800),
+    src: placeholder("W-02"),
     alt: "Bride adjusting her veil in a window with morning light",
     ratio: "3/2",
     category: "Wedding",
@@ -93,7 +101,7 @@ export const photos: Photo[] = [
   },
   {
     id: "W-03",
-    src: placeholder("W-03", 1200, 800),
+    src: placeholder("W-03"),
     alt: "Long table under string lights with people talking after dinner",
     ratio: "3/2",
     category: "Wedding",
@@ -102,7 +110,7 @@ export const photos: Photo[] = [
   },
   {
     id: "W-04",
-    src: placeholder("W-04", 1000, 1500),
+    src: placeholder("W-04"),
     alt: "Man holding a sleeping child in a doorway at the end of a reception",
     ratio: "2/3",
     category: "Wedding",
@@ -111,7 +119,7 @@ export const photos: Photo[] = [
   },
   {
     id: "W-05",
-    src: placeholder("W-05", 1200, 800),
+    src: placeholder("W-05"),
     alt: "A team of eight people standing outside a workshop in work clothes",
     ratio: "3/2",
     category: "Commercial",
@@ -120,7 +128,7 @@ export const photos: Photo[] = [
   },
   {
     id: "W-06",
-    src: placeholder("W-06", 960, 1200),
+    src: placeholder("W-06"),
     alt: "Ceramic bottles arranged on a linen cloth against a grey wall",
     ratio: "4/5",
     category: "Commercial",
@@ -129,7 +137,7 @@ export const photos: Photo[] = [
   },
   {
     id: "W-07",
-    src: placeholder("W-07", 1080, 1080),
+    src: placeholder("W-07"),
     alt: "Close view of hands pulling thread through leather",
     ratio: "1/1",
     category: "Commercial",
@@ -138,7 +146,7 @@ export const photos: Photo[] = [
   },
   {
     id: "W-08",
-    src: placeholder("W-08", 960, 1200),
+    src: placeholder("W-08"),
     alt: "Woman looking away from the camera on a park bench in a coat",
     ratio: "4/5",
     category: "Portrait",
@@ -147,7 +155,7 @@ export const photos: Photo[] = [
   },
   {
     id: "W-09",
-    src: placeholder("W-09", 1800, 1200),
+    src: placeholder("W-09"),
     alt: "Older man standing at the door of a wooden barn",
     ratio: "3/2",
     category: "Portrait",
@@ -169,6 +177,14 @@ export const site = {
   workHeading: "Selected Work",
   pricingHeading: "Rates by the kind of shoot",
   contactHeading: "Tell me about the day",
+  // 分区标签：Header 锚点与 SectionLabel 共用同一份，改名只改一处（F-11）。
+  sectionLabels: {
+    work: "Work",
+    pricing: "Pricing",
+    contact: "Contact",
+  },
+  // Q-04 起价前缀，与 price 排版一起放在内容层，组件不写死。
+  pricePrefix: "from",
   // Pricing 尾注（§8.1，≤30 词）
   pricingNote: "The list covers most of what I shoot. If your day looks different, write to me and I will quote it.",
 } as const
@@ -178,7 +194,7 @@ export const profile = {
   tagline: "Weddings, portraits and small commercial work in Oregon.",
   bio: "I picked up a camera at fifteen to photograph my grandmother's hands and never put it down. I shoot weddings, portraits and product work, most of it within a two-hour drive of Portland. I work quietly — fewer lights, longer looks, enough time for people to stop performing. Most of the frames I keep come from the ten minutes after someone thinks the shooting is over. If you hire me you get the whole day rather than a staged hour, and pictures that should still make sense five years from now.",
   portrait: {
-    src: placeholder("P-01", 1200, 1600),
+    src: placeholder("P-01"),
     alt: "Photographer holding a camera at their side, standing outside a studio door",
   },
 } as const
